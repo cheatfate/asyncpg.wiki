@@ -1,5 +1,4 @@
 ### Connection functions
----  
 ``` nimrod
 proc connect*(connection: string): Future[apgConnection] =
 ```
@@ -162,13 +161,43 @@ Functions returns `Future[void]` which completes, when operation will be complet
 ``` nimrod
 proc notify*(conn: apgConnection|apgPool, channel: string): Future[apgNotify] =
 ```
+Make future for PostgreSQL asynchronous notify mechanism. Future will be completed immediately when notify on channel `channel` will be received. Be sure to start listening for notifies on channel `channel` via call to `listenNotify()`.
+  
+**Arguments**  
+* `conn` - established connection `apgConnection` or pool object `apgPool`.
+* `channel` - name of channel (any identifier).  
+  
+**Return value**
+  
+Functions returns `Future[apgNotify]` which will be completed when asynchronous notify arrives. You can setup your own `complete` callback on this future.  
+
+
 ### Utility functions
 ``` nimrod
-proc setClientEncoding*(conn: apgConnection, encoding: string): Future[bool] {.async.} =
-```
+proc setClientEncoding*(conn: apgConnection, encoding: string): Future[void] {.async.} =
+```  
+Functions sets default character set encoding on connnection `conn` using `encoding`. You can see available character sets in [PostgreSQL documentation](https://www.postgresql.org/docs/9.4/static/multibyte.html).  
+  
+**Arguments**  
+* `conn` - established connection `apgConnection`.
+* `encoding` name of character set encoding.  
+  
+**Return value**  
+Functions returns `Future[void`, which completes when operation will be completed.
+
+---  
 ``` nimrod
 proc getClientEncoding*(conn: apgConnection): string =
-```
+```  
+Get current character set encoding for connection.  
+  
+**Arguments**  
+* `conn` - established connection `apgConnection`.  
+  
+**Return value**  
+  
+Function returns current character set encoding.  
+  
 ---  
 ``` nimrod
 proc getVersion*(): int =
