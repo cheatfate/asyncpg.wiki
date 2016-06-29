@@ -6,9 +6,14 @@ apgConnection* = ref object of RootRef
 _apgConnection_ object represents connection to PostgreSQL server.        
 
 ``` nimrod
+PPGResult* = ref object of RootRef
+```
+_PPGResult_ object represents **single** result dataset of executed SQL query.  
+
+``` nimrod
 apgResult* = ref object of RootRef
 ```
-_apgResult_ object represents result's dataset of executed SQL query.
+_apgResult_ object represents result's dataset of executed SQL query or queries. _apgResult_ can hold results of multiple SQL queries, so it have an array of _PPGResult_ objects, which can be accessed via `[]` procedure.
 
 ``` nimrod
 apgPool* = ref object of RootRef
