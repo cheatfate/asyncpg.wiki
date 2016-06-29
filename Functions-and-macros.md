@@ -334,4 +334,47 @@ Get PostgreSQL protocol version.
   
 **Return value**  
   
-Function returns PostgreSQL protocol version as integer.
+Function returns PostgreSQL protocol version as integer.  
+  
+---
+``` nimrod
+proc escapeString*(conn: apgConnection, str: string): string =
+```
+Escapes a string for use within an SQL command according to rules of connection. Do not use escaping if you are using parameters `params` in `exec` macro.
+  
+**Arguments**
+* `conn` - established connection to PostgreSQL server.  
+  
+**Return value**  
+  
+Function returns escaped string which can be used in SQL command.  
+  
+---  
+``` nimrod
+proc escapeBytea*(conn: apgConnection, buf: pointer, size: int): string =
+```  
+Converts binary data to PostgreSQL's BYTEA string representation. You don't need to convert binary data to string, if you are using `params` in `exec` macro.
+  
+**Arguments**  
+* `conn` - established connection to PostgreSQL server.  
+* `buf` - pointer to binary data buffer.
+* `size` - length of binary data buffer in bytes.
+  
+**Return value**  
+  
+Function returns string representation of PostgreSQL's BYTEA type.  
+  
+---  
+``` nimrod
+proc unescapeBytea*(str: string): seq[char] =
+```  
+Converts PostgreSQL's BYTEA string representation back to `seq[char]`.  
+  
+**Arguments**  
+* `str` - BYTEA string representation.  
+  
+**Return value**  
+  
+Function returns `seq[char]` representation of PostgreSQL's BYTEA string.  
+  
+
