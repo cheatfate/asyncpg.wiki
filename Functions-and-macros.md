@@ -113,6 +113,55 @@ iterator rows*(pgres: PPGresult): Row =
 proc getAffectedRows*(pgres: PPGresult): int64 =
 ```
 
+### Asynchronous notify functions
+``` nimrod
+proc listenNotify*(conn: apgConnection|apgPool, channel: string): Future[void] =
+```
+Start listening for a notification on channel `channel`. This function executes `LISTEN "channel"` SQL query on connection or pool. You can get more information about in [PostgreSQL documentation](https://www.postgresql.org/docs/9.4/static/sql-listen.html).  
+  
+**Arguments**  
+* `conn` - established connection `apgConnection` or pool object `apgPool`.
+* `channel` - name of channel (any identifier).  
+  
+**Return value**  
+  
+Functions returns `Future[void]` which completes, when operation will be completed.  
+  
+---  
+
+``` nimrod
+proc unlistenNotify*(conn: apgConnection|apgPool, channel: string): Future[void] =
+```   
+Stop listening for a notification on channel `channel`. This function executes `UNLISTEN "channel"` SQL query on connection or pool. You can get more information about in [PostgreSQL documentation](https://www.postgresql.org/docs/9.4/static/sql-unlisten.html).  
+  
+**Arguments**  
+* `conn` - established connection `apgConnection` or pool object `apgPool`.
+* `channel` - name of channel (any identifier).  
+  
+**Return value**  
+  
+Functions returns `Future[void]` which completes, when operation will be completed.  
+  
+---  
+
+``` nimrod
+proc sendNotify*(conn: apgConnection|apgPool, channel: string, payload: string): Future[void] =
+```  
+Function generates notification on channel `channel` with payload `payload`. Size of payload is limited to 8000 bytes because of PostgreSQL limitation. More information you can find in [PostgreSQL documentation](https://www.postgresql.org/docs/9.0/static/sql-notify.html).  
+  
+**Arguments**  
+* `conn` - established connection `apgConnection` or pool object `apgPool`.
+* `channel` - name of channel (any identifier).  
+* `payload` - string can be sent along with the notification. Size of string is limited to 8000 bytes.  
+  
+**Return value**  
+  
+Functions returns `Future[void]` which completes, when operation will be completed.  
+  
+---
+``` nimrod
+proc notify*(conn: apgConnection|apgPool, channel: string): Future[apgNotify] =
+```
 ### Utility functions
 ``` nimrod
 proc setClientEncoding*(conn: apgConnection, encoding: string): Future[bool] {.async.} =
