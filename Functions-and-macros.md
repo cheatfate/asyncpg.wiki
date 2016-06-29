@@ -341,6 +341,14 @@ Function returns PostgreSQL protocol version as integer.
 proc escapeString*(conn: apgConnection, str: string): string =
 ```
 Escapes a string for use within an SQL command according to rules of connection. Do not use escaping if you are using parameters `params` in `exec` macro.
+
+``` nimrod
+var name = "'; SELECT 1;"
+# Escaping is not needed
+await exec(conn, "SELECT * FROM people WHERE name=$1", name)
+# Escaping needed
+await exec(conn, "SELECT * FROM people WHERE name='" & escapeString(conn, name) & "';")
+```
   
 **Arguments**
 * `conn` - established connection to PostgreSQL server.  
@@ -354,6 +362,18 @@ Function returns escaped string which can be used in SQL command.
 proc escapeBytea*(conn: apgConnection, buf: pointer, size: int): string =
 ```  
 Converts binary data to PostgreSQL's BYTEA string representation. You don't need to convert binary data to string, if you are using `params` in `exec` macro.
+
+``` nimrod
+var bindata = array['\x00', '\x01', '\x02']
+
+# Conversion not needed.
+var query = "INSERT INTO binData VALUES ($1)"
+var res = await exec(conn, query, bindata)
+
+# Conversion needed.
+var query = "INSERT INTO binData VALUES (" & escapeBytea(conn, addr(bindata[0]), len(bindata) & ");"
+var res = await exec(conn, query)
+```
   
 **Arguments**  
 * `conn` - established connection to PostgreSQL server.  
