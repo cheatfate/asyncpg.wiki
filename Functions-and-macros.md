@@ -23,28 +23,65 @@ Resets the communication channel to the server.
 This function will close the connection to the server and attempt to reestablish a new connection to the same server, using all the same parameters previously used. This may be useful for error recovery if a working connection is lost.  
 
 **Arguments**
-* conn - connection, which will be resetted.
+* `conn` - connection, which must be reset.
 
 **Return value**  
   
 Returns `Future[void]` which becomes completed, when _reset_ operation completes.
   
+---  
+
 ``` nimrod
 proc close*(conn: apgConnection) =
 ```
-Closes the connection to the server.
+Closes the connection to the server.  
+  
+**Arguments**  
+  
+* `conn` - connection to be closed.  
 
-### Pool functions
+---  
+### Pool functions  
+---  
 ``` nimrod
 proc newPool*(size = 10): apgPool =
-```
+```  
+Creates new pool of connections to PostgreSQL server.  
+  
+**Arguments**  
+  
+* `size` - number of connections in pool, _default value_ is 10 connections.  
+  
+**Return value**  
+  
+Returns `apgPool` object.  
+  
+---  
 ``` nimrod
 proc connect*(pool: apgPool, connection: string): Future[void] {.async.} =
 ```
+Makes a new connection for whole pool to the database server.  
+  
+**Arguments**  
+  
+* `pool` - pool object.
+* `connection` - connection string, which will be used to connect pool's connections to PostgreSQL server. You can find more information on format of this string in [PostgreSQL documentation](https://www.postgresql.org/docs/9.1/static/libpq-connect.html).  
+  
+**Return value**  
+  
+Function returns future `Future[void]`, which completes, when all pool connections will connected to PostgreSQL server.  
+  
+---  
 ``` nimrod
 proc close*(pool: apgPool) =
 ```
-
+Closes all pool connections  
+  
+**Arguments**  
+  
+* `pool` - pool object.  
+  
+---  
 ### Command execution functions
 ``` nimrod
 macro exec*(conn: apgConnection|apgPool, statement: string, params: varargs[typed]): Future[apgResult] =
@@ -83,12 +120,38 @@ proc setClientEncoding*(conn: apgConnection, encoding: string): Future[bool] {.a
 ``` nimrod
 proc getClientEncoding*(conn: apgConnection): string =
 ```
+---  
 ``` nimrod
 proc getVersion*(): int =
 ```
+Get version of LibPQ library.  
+  
+**Return value**  
+  
+Function returns LibPQ library version as integer.  
+
+---  
 ``` nimrod
 proc getServerVersion*(conn: apgConnection): int =
 ```
+Get PosgreSQL server version.  
+  
+**Arguments**  
+* `conn` - established connection to PostgreSQL server.  
+  
+**Return value**  
+  
+Function returns PostgreSQL server version as integer.  
+  
+---
 ``` nimrod
 proc getProtocolVersion*(conn: apgConnection): int =
 ```
+Get PostgreSQL protocol version.  
+  
+**Arguments**
+* `conn` - established connection to PostgreSQL server.
+  
+**Return value**  
+  
+Function returns PostgreSQL protocol version as integer.
