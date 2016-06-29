@@ -84,8 +84,18 @@ Closes all pool connections
 ### Command execution functions
 ``` nimrod
 macro exec*(conn: apgConnection|apgPool, statement: string, params: varargs[typed]): Future[apgResult] =
-```
-
+```  
+Executes SQL statement on connection or pool. Many SQL statements supported.
+  
+**Arguments**  
+* `conn` - can be `apgConnection` object or `apgPool` object.
+* `statement` - string representing SQL statement to execute.
+* `params` - variate number of parameters for SQL query. Supported types described on [Types conversion](https://github.com/cheatfate/asyncpg/wiki/Types-conversion) wiki page.  
+  
+**Return value**  
+  
+Function returns `Future[apgResult]` which will be available, when execution of SQL query will be completed.  
+  
 ### Result functions
 ``` nimrod
 proc close*(apgres: apgResult) =
