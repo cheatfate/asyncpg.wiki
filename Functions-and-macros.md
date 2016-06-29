@@ -1,13 +1,38 @@
 ### Connection functions
+---  
 ``` nimrod
 proc connect*(connection: string): Future[apgConnection] =
 ```
+Makes a new connection to the database server.  
+  
+**Arguments**
+* ``connection`` - string can contain one or more parameter settings separated by whitespace. You can find more information on format of this string in [PostgreSQL documentation](https://www.postgresql.org/docs/9.1/static/libpq-connect.html).  
+  
+**Return value**  
+  
+Returns `Future[apgConnection]` which completes, when connection will be established. Future holds value of `apgConnection`, which can be used to execute SQL queries.  
+  
+----  
+
+
 ``` nimrod
 proc reset*(conn: apgConnection): Future[void] =
 ```
+Resets the communication channel to the server.  
+  
+This function will close the connection to the server and attempt to reestablish a new connection to the same server, using all the same parameters previously used. This may be useful for error recovery if a working connection is lost.  
+
+**Arguments**
+* conn - connection, which will be resetted.
+
+**Return value**  
+  
+Returns `Future[void]` which becomes completed, when _reset_ operation completes.
+  
 ``` nimrod
 proc close*(conn: apgConnection) =
 ```
+Closes the connection to the server.
 
 ### Pool functions
 ``` nimrod
