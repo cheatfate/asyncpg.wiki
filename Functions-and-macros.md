@@ -89,28 +89,120 @@ macro exec*(conn: apgConnection|apgPool, statement: string, params: varargs[type
 ### Result functions
 ``` nimrod
 proc close*(apgres: apgResult) =
-```
+```  
+Closes result set. Also closes all results inside of `apgres` object in case of multiple SQL statements was executed.  
+  
+**Arguments**  
+* `apgres` - result set object.  
+  
+---  
+``` nimrod
+proc len*(apgres: apgResult): int =
+```  
+Returns number of SQL query's results stored inside `apgres` object.  
+
+**Arguments**  
+* `apgres` - result object.  
+  
+**Return value**  
+  
+Functions returns number of results stored inside `apgres object.  
+
+---  
 ``` nimrod
 proc `[]`*(apgres: apgResult, index: int): PPGresult =
-```
+```  
+Returns result `PPGResult` by index `index` from `apgResult` object.  
+  
+**Arguments**  
+* `apgres` - result object.
+* `index` - index.  
+  
+**Return value**  
+  
+Returns `PPGResult` object.  
+
+---
+
 ``` nimrod
 proc getValue*(pgres: PPGresult): string =
-```
+```  
+Get single result value as string.  
+  
+**Arguments**  
+* `pgres` - result object.
+  
+**Return value**  
+  
+Functions returns result value as string.  
+  
+---
 ``` nimrod
 proc getRow*(pgres: PPGresult): Row =
-```
+```  
+Get one row from result.  
+  
+**Arguments**  
+* `pgres` - result object.
+  
+**Return value**  
+  
+Function returns _Row_ object, which encapsulates result's row.  
+  
+---
 ``` nimrod
 proc getRows*(pgres: PPGresult, rows: int): seq[Row] =
-```
+```  
+Get number of rows from result.  
+  
+**Arguments**  
+* `pgres` - result object.
+* `rows` - number of rows to return. If `rows == -1` all rows from result's dataset will be returned.
+  
+**Return value**
+  
+Function returns sequence of `rows` count rows from result dataset as `seq[Row]`.  
+  
+---
 ``` nimrod
 template getAllRows*(pgres: PPGresult): seq[Row] =
-```
+```  
+Get all rows from result dataset. This template is alias for `getRows(pgres, -1)`.  
+  
+**Arguments**  
+* `pgres` - result object.  
+  
+**Return value**  
+  
+Function returns all rows from result dataset as `seq[Row]`.  
+  
+---
 ``` nimrod
 iterator rows*(pgres: PPGresult): Row =
-```
+```  
+Iterates over result dataset rows.  
+  
+**Arguments**  
+* `pgres` - result object.  
+  
+**Return value**  
+  
+Iterator returns `Row` object for all rows in result dataset.  
+  
+---
 ``` nimrod
 proc getAffectedRows*(pgres: PPGresult): int64 =
 ```
+Get number of rows affected by SQL query.  
+  
+**Arguments**  
+* `pgres` - result object  
+  
+**Result value**  
+  
+Function returns number of rows affected by SQL query.  
+  
+---
 
 ### Asynchronous notify functions
 ``` nimrod
