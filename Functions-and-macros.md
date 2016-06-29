@@ -5,7 +5,7 @@ proc connect*(connection: string): Future[apgConnection] =
 Makes a new connection to the database server.  
   
 **Arguments**
-* ``connection`` - string can contain one or more parameter settings separated by whitespace. You can find more information on format of this string in [PostgreSQL documentation](https://www.postgresql.org/docs/9.1/static/libpq-connect.html).  
+* ``connection`` - string can contain one or more parameter settings separated by whitespace. You can find more information on format of this string in [PostgreSQL documentation](https://www.postgresql.org/docs/9.4/static/libpq-connect.html#LIBPQ-CONNSTRING).  
   
 **Return value**  
   
@@ -64,7 +64,7 @@ Makes a new connection for whole pool to the database server.
 **Arguments**  
   
 * `pool` - pool object.
-* `connection` - connection string, which will be used to connect pool's connections to PostgreSQL server. You can find more information on format of this string in [PostgreSQL documentation](https://www.postgresql.org/docs/9.1/static/libpq-connect.html).  
+* `connection` - connection string, which will be used to connect pool's connections to PostgreSQL server. You can find more information on format of this string in [PostgreSQL documentation](https://www.postgresql.org/docs/9.4/static/libpq-connect.html#LIBPQ-CONNSTRING).  
   
 **Return value**  
   
