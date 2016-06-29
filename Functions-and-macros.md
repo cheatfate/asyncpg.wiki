@@ -90,10 +90,10 @@ macro exec*(conn: apgConnection|apgPool, statement: string, params: varargs[type
 ``` nimrod
 proc close*(apgres: apgResult) =
 ```  
-Closes result set. Also closes all results inside of `apgres` object in case of multiple SQL statements was executed.  
+Closes result dataset. Also closes all results inside of `apgres` object in case of multiple SQL statements was executed.  
   
 **Arguments**  
-* `apgres` - result set object.  
+* `apgres` - result object.  
   
 ---  
 ``` nimrod
