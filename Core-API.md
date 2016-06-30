@@ -7,7 +7,32 @@
   * [connect()](#connectPool)
   * [close()](#closePool)
   * [withConnection()](#withConnection)
-7. Utility functions.
+3. Command execution functions.
+  * [exec()](#exec)
+  * [copyTo()](#copyTo)
+  * [copyFromInto()](#copyFromInto)
+4. Result functions.
+  * [len()](#len)
+  * [\[\]()](#indexArr)
+  * [getValue()](#getValue)
+  * [getRow()](#getRow)
+  * [getRows()](#getRows)
+  * [getAllRows()](#getAllRows)
+  * [rows()](#rows)
+  * [getAffectedRows()](#getAffectedRows)
+5. Asynchronous notify functions.
+  * [listenNotify()](#listenNotify)
+  * [unlistenNotify()](#unlistenNotify)
+  * [sendNotify()](#sendNotify)
+  * [notify()](#notify)
+6. Utility functions.
+  * [setClientEncoding()](#setClientEncoding)
+  * [getClientEncoding()](#getClientEncoding)
+  * [getVersion()](#getVersion)
+  * [getServerVersion()](#getServerVersion)
+  * [getProtocolVersion()](#getProtocolVersion)
+  * [escapeString()](#escapeString)
+  * [escapeBytea()](#escapeBytea)
   * [unescapeBytea()](#unescapeBytea)
 
 ### Connection functions
