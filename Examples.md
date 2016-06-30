@@ -84,7 +84,10 @@ Multiple SQL statements in one request
 import asyncdispatch, asyncpg, strutils
 
 proc multipleStatements(conn: apgConnection) {.async.} =
-  # Execute multiple SELECTs
+  # Execute multiple SELECT operations
+  # Only text SQL queries are supported, you cannot separate
+  # separate parameters form query, e.g.
+  # var r = await conn.exec("SELECT $1; SELECT $2; SELECT $3", 1, 2, 3)
   var r = await conn.exec("SELECT 1; SELECT 2; SELECT 3")
   # Get number of results
   var resultsCount = len(r)
