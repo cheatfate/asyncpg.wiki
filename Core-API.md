@@ -81,6 +81,22 @@ Closes all pool connections
 * `pool` - pool object.  
   
 ---  
+``` nimrod
+template withConnection*(pool: apgPool, conn, body: untyped) =
+```
+This template allow to use one connection from pool to perform multiple operations. Inside `withConnection` block, you can work with one particulare `apgConnection` object `conn`.
+``` nimrod
+withConnection(pool, conn) do:
+  await setClientEncoding(conn, "WIN1252")
+  var res = await exec("SELECT * FROM foo")
+```  
+  
+**Arguments**  
+* `pool` - pool object
+* `conn` - name of variable, which receives connection from pool.  
+  
+  
+---  
 ### Command execution functions
 ``` nimrod
 macro exec*(conn: apgConnection|apgPool, statement: string, params: varargs[typed]): Future[apgResult] =
