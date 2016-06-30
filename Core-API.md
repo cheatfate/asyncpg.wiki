@@ -112,7 +112,7 @@ Executes SQL statement on connection or pool. Many SQL statements supported.
 **Arguments**  
 * `conn` - can be `apgConnection` object or `apgPool` object.
 * `statement` - string representing SQL statement to execute.
-* `params` - variate number of parameters for SQL query. Supported types described on [Types conversion](https://github.com/cheatfate/asyncpg/wiki/Types-conversion) wiki page.  
+* `params` - variate number of parameters for SQL query. Supported types described on [[Types conversion]] wiki page.  
   
 **Return value**  
   
