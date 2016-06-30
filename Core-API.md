@@ -160,12 +160,32 @@ Function returns `Future[apgResult]` which will be available, when execution of 
 ``` nimrod
 proc copyTo*(conn: apgConnection, buffer: pointer, nbytes: int32): Future[apgResult] =
 ```  
+Sends data to the server during `COPY`. Be sure to execute `COPY ... FROM STDOUT;` SQL statement via `exec()`, before using this function.
+  
+**Arguments**  
+* `conn` - connection object.
+* `buffer` - data buffer to be sent to PostgreSQL server. `nil` value of this argument causes to send `EOF` to server. See [[Examples]].
+* `nbytes` - size of data buffer `buffer`.  
+  
+**Return value**  
+  
+Function returns `Future[apgResult]` which will be available, when data transfer process will be completed.  
   
 ---
 <a name="copyFromInto"></a>
 ``` nimrod
 proc copyFromInto*(conn: apgConnection, buffer: pointer, nbytes: int): Future[int] =
 ```
+Receives data from server during `COPY`. Be sure to execute `COPY ... TO STDOUT` SQL statement via `exec()`, before using this function. Data is always returned one data row at a time; if only a partial row is available, it is not returned. Be sure `buffer` can hold whole dataset row in text representation. See [[Examples]].
+  
+**Arguments**  
+* `conn` - connection object  
+* `buffer` - data buffer which receives `COPY` data.
+* `nbytes` - size of data buffer `buffer`.  
+  
+**Return value**  
+  
+Function returns number of bytes copied to buffer, `0` value is equal to `EOF`.
   
   
 ### Result functions  
