@@ -1,5 +1,11 @@
+1. Connection functions.
+  * [connect()](#connect)
+2. Pool functions.
+7. Utility functions.
+  * [unescapeBytea()](#unescapeBytea)
+
 ### Connection functions
-``` nimrod
+[](#connect)``` nimrod
 proc connect*(connection: string): Future[apgConnection] =
 ```
 Makes a new connection to the database server.  
@@ -401,7 +407,7 @@ var res = await exec(conn, query)
 Function returns string representation of PostgreSQL's BYTEA type.  
   
 ---  
-``` nimrod
+[](#unescapeBytea)``` nimrod
 proc unescapeBytea*(str: string): seq[char] =
 ```  
 Converts PostgreSQL's BYTEA string representation back to `seq[char]`.  
