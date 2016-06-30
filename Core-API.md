@@ -79,7 +79,7 @@ Closes the connection to the server.
   
   
 ### Pool functions  
----  
+  
 <a name="newPool"></a>
 ``` nimrod
 proc newPool*(size = 10): apgPool =
@@ -138,8 +138,8 @@ withConnection(pool, conn) do:
 * `conn` - name of variable, which receives connection from pool.  
   
   
----  
-### Command execution functions
+### Command execution functions  
+  
 <a name="exec"></a>
 ``` nimrod
 macro exec*(conn: apgConnection|apgPool, statement: string, params: varargs[typed]): Future[apgResult] =
@@ -155,7 +155,8 @@ Executes SQL statement on connection or pool. Many SQL statements supported.
   
 Function returns `Future[apgResult]` which will be available, when execution of SQL query will be completed.  
   
-### Result functions
+### Result functions  
+  
 <a name="closeResult"></a>
 ``` nimrod
 proc close*(apgres: apgResult) =
