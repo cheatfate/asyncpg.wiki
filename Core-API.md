@@ -1,6 +1,12 @@
 1. Connection functions.
   * [connect()](#connectConnection)
+  * [reset()](#reset)
+  * [close()](#closeConnection)
 2. Pool functions.
+  * [newPool()](#newPool)
+  * [connect()](#connectPool)
+  * [close()](#closePool)
+  * [withConnection()](#withConnection)
 7. Utility functions.
   * [unescapeBytea()](#unescapeBytea)
 
