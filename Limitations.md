@@ -1,6 +1,6 @@
 There some limitations for version 0.1.0.
 
-* `COPY` statement is not supported.
+* `COPY` statement binary format is not supported.
 
 * Multiple SQL statements is supported only for queries without params.
 ``` nimrod
