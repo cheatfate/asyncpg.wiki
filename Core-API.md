@@ -1,17 +1,17 @@
-1. Connection functions.
+1. [Connection functions](#connection-functions).
   * [connect()](#connectConnection)
   * [reset()](#reset)
   * [close()](#closeConnection)
-2. Pool functions.
+2. [Pool functions](#pool-functions).
   * [newPool()](#newPool)
   * [connect()](#connectPool)
   * [close()](#closePool)
   * [withConnection()](#withConnection)
-3. Command execution functions.
+3. [Command execution functions](#command-execution-functions).
   * [exec()](#exec)
   * [copyTo()](#copyTo)
   * [copyFromInto()](#copyFromInto)
-4. Result functions.
+4. [Result functions](#result-functions).
   * [len()](#len)
   * [\[\]()](#indexArr)
   * [getValue()](#getValue)
@@ -21,12 +21,12 @@
   * [rows()](#rows)
   * [getAffectedRows()](#getAffectedRows)
   * [close()](#closeResult)
-5. Asynchronous notify functions.
+5. [Asynchronous notify functions](#asynchronous-notify-functions).
   * [listenNotify()](#listenNotify)
   * [unlistenNotify()](#unlistenNotify)
   * [sendNotify()](#sendNotify)
   * [notify()](#notify)
-6. Utility functions.
+6. [Utility functions](#utility-functions).
   * [setClientEncoding()](#setClientEncoding)
   * [getClientEncoding()](#getClientEncoding)
   * [getVersion()](#getVersion)
@@ -76,8 +76,8 @@ Closes the connection to the server.
 **Arguments**  
   
 * `conn` - connection to be closed.  
-
----  
+  
+  
 ### Pool functions  
 ---  
 <a name="newPool"></a>
