@@ -77,3 +77,32 @@ waitFor conn.makeCopyFrom()
 # Close connection
 conn.close()
 ```
+  
+Multiple SQL statements in one request  
+  
+``` nimrod
+import asyncdispatch, asyncpg, strutils
+
+proc multipleStatements(conn: apgConnection) {.async.} =
+  # Execute multiple SELECTs
+  var r = await conn.exec("SELECT 1; SELECT 2; SELECT 3")
+  # Get number of results
+  var resultsCount = len(r)
+  echo "Results count = " & $resultsCount
+
+  # Echo first result
+  echo getValue(r[0])
+  # Echo second result
+  echo getValue(r[1])
+  # Echo third result
+  echo getValue(r[2])
+
+  # Close results
+  close(r)
+
+var connStr = "host=localhost port=5432 dbname=travis_ci_test user=postgres"
+var conn = waitFor connect(connStr)
+
+waitFor conn.multipleStatements()
+conn.close()
+```  
