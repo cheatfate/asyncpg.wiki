@@ -407,7 +407,7 @@ var res = await exec(conn, query)
 Function returns string representation of PostgreSQL's BYTEA type.  
   
 ---  
-[](#unescapeBytea)``` nimrod
+[](unescapeBytea)``` nimrod
 proc unescapeBytea*(str: string): seq[char] =
 ```  
 Converts PostgreSQL's BYTEA string representation back to `seq[char]`.  
