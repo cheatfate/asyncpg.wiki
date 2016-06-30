@@ -1,11 +1,12 @@
 1. Connection functions.
-  * [connect()](#connect)
+  * [connect()](#connectConnection)
 2. Pool functions.
 7. Utility functions.
   * [unescapeBytea()](#unescapeBytea)
 
 ### Connection functions
-[](#connect)``` nimrod
+<a name="connectConnection"></a>
+``` nimrod
 proc connect*(connection: string): Future[apgConnection] =
 ```
 Makes a new connection to the database server.  
@@ -18,8 +19,7 @@ Makes a new connection to the database server.
 Returns `Future[apgConnection]` which completes, when connection will be established. Future holds value of `apgConnection`, which can be used to execute SQL queries.  
   
 ----  
-
-
+<a name="reset"></a>
 ``` nimrod
 proc reset*(conn: apgConnection): Future[void] =
 ```
@@ -35,7 +35,7 @@ This function will close the connection to the server and attempt to reestablish
 Returns `Future[void]` which becomes completed, when _reset_ operation completes.
   
 ---  
-
+<a name="closeConnection"></a>
 ``` nimrod
 proc close*(conn: apgConnection) =
 ```
@@ -48,6 +48,7 @@ Closes the connection to the server.
 ---  
 ### Pool functions  
 ---  
+<a name="newPool"></a>
 ``` nimrod
 proc newPool*(size = 10): apgPool =
 ```  
@@ -62,6 +63,7 @@ Creates new pool of connections to PostgreSQL server.
 Returns `apgPool` object.  
   
 ---  
+<a name="connectPool"></a>
 ``` nimrod
 proc connect*(pool: apgPool, connection: string): Future[void] {.async.} =
 ```
@@ -77,6 +79,7 @@ Makes a new connection for whole pool to the database server.
 Function returns future `Future[void]`, which completes, when all pool connections will connected to PostgreSQL server.  
   
 ---  
+<a name="closePool"></a>
 ``` nimrod
 proc close*(pool: apgPool) =
 ```
@@ -87,6 +90,7 @@ Closes all pool connections
 * `pool` - pool object.  
   
 ---  
+<a name="withConnection"></a>
 ``` nimrod
 template withConnection*(pool: apgPool, conn, body: untyped) =
 ```
@@ -104,6 +108,7 @@ withConnection(pool, conn) do:
   
 ---  
 ### Command execution functions
+<a name="exec"></a>
 ``` nimrod
 macro exec*(conn: apgConnection|apgPool, statement: string, params: varargs[typed]): Future[apgResult] =
 ```  
@@ -119,6 +124,7 @@ Executes SQL statement on connection or pool. Many SQL statements supported.
 Function returns `Future[apgResult]` which will be available, when execution of SQL query will be completed.  
   
 ### Result functions
+<a name="closeResult"></a>
 ``` nimrod
 proc close*(apgres: apgResult) =
 ```  
@@ -128,6 +134,7 @@ Closes result dataset. Also closes all results inside of `apgres` object in case
 * `apgres` - result object.  
   
 ---  
+<a name="len"></a>
 ``` nimrod
 proc len*(apgres: apgResult): int =
 ```  
@@ -141,6 +148,7 @@ Returns number of SQL query's results stored inside `apgres` object.
 Functions returns number of results stored inside `apgres object.  
 
 ---  
+<a name="indexArr"></a>
 ``` nimrod
 proc `[]`*(apgres: apgResult, index: int): PPGresult =
 ```  
@@ -155,7 +163,7 @@ Returns result `PPGResult` by index `index` from `apgResult` object.
 Returns `PPGResult` object.  
 
 ---
-
+<a name="getValue"></a>
 ``` nimrod
 proc getValue*(pgres: PPGresult): string =
 ```  
@@ -169,6 +177,7 @@ Get single result value as string.
 Functions returns result value as string.  
   
 ---
+<a name="getRow"></a>
 ``` nimrod
 proc getRow*(pgres: PPGresult): Row =
 ```  
@@ -182,6 +191,7 @@ Get one row from result.
 Function returns _Row_ object, which encapsulates result's row.  
   
 ---
+<a name="getRows"></a>
 ``` nimrod
 proc getRows*(pgres: PPGresult, rows: int): seq[Row] =
 ```  
@@ -196,6 +206,7 @@ Get number of rows from result.
 Function returns sequence of `rows` count rows from result dataset as `seq[Row]`.  
   
 ---
+<a name="getAllRows"></a>
 ``` nimrod
 template getAllRows*(pgres: PPGresult): seq[Row] =
 ```  
@@ -209,6 +220,7 @@ Get all rows from result dataset. This template is alias for `getRows(pgres, -1)
 Function returns all rows from result dataset as `seq[Row]`.  
   
 ---
+<a name="rows"></a>
 ``` nimrod
 iterator rows*(pgres: PPGresult): Row =
 ```  
@@ -221,7 +233,8 @@ Iterates over result dataset rows.
   
 Iterator returns `Row` object for all rows in result dataset.  
   
----
+---  
+<a name="getAffectedRows"></a>
 ``` nimrod
 proc getAffectedRows*(pgres: PPGresult): int64 =
 ```
@@ -237,6 +250,7 @@ Function returns number of rows affected by SQL query.
 ---
 
 ### Asynchronous notify functions
+<a name="listenNotify"></a>
 ``` nimrod
 proc listenNotify*(conn: apgConnection|apgPool, channel: string): Future[void] =
 ```
@@ -251,7 +265,7 @@ Start listening for a notification on channel `channel`. This function executes 
 Functions returns `Future[void]` which completes, when operation will be completed.  
   
 ---  
-
+<a name="unlistenNotify"></a>
 ``` nimrod
 proc unlistenNotify*(conn: apgConnection|apgPool, channel: string): Future[void] =
 ```   
@@ -266,7 +280,7 @@ Stop listening for a notification on channel `channel`. This function executes `
 Functions returns `Future[void]` which completes, when operation will be completed.  
   
 ---  
-
+<a name="sendNotify"></a>
 ``` nimrod
 proc sendNotify*(conn: apgConnection|apgPool, channel: string, payload: string): Future[void] =
 ```  
@@ -282,6 +296,7 @@ Function generates notification on channel `channel` with payload `payload`. Siz
 Functions returns `Future[void]` which completes, when operation will be completed.  
   
 ---
+<a name="notify"></a>
 ``` nimrod
 proc notify*(conn: apgConnection|apgPool, channel: string): Future[apgNotify] =
 ```
@@ -294,9 +309,9 @@ Make future for PostgreSQL asynchronous notify mechanism. Future will be complet
 **Return value**
   
 Functions returns `Future[apgNotify]` which will be completed when asynchronous notify arrives. You can setup your own `complete` callback on this future.  
-
-
+  
 ### Utility functions
+<a name="setClientEncoding"></a>
 ``` nimrod
 proc setClientEncoding*(conn: apgConnection, encoding: string): Future[void] {.async.} =
 ```  
@@ -310,6 +325,7 @@ Functions sets default character set encoding on connnection `conn` using `encod
 Functions returns `Future[void`, which completes when operation will be completed.
 
 ---  
+<a name="getClientEncoding"></a>
 ``` nimrod
 proc getClientEncoding*(conn: apgConnection): string =
 ```  
@@ -323,6 +339,7 @@ Get current character set encoding for connection.
 Function returns current character set encoding.  
   
 ---  
+<a name="getVersion"></a>
 ``` nimrod
 proc getVersion*(): int =
 ```
@@ -333,6 +350,7 @@ Get version of LibPQ library.
 Function returns LibPQ library version as integer.  
 
 ---  
+<a name="getServerVersion"></a>
 ``` nimrod
 proc getServerVersion*(conn: apgConnection): int =
 ```
@@ -346,6 +364,7 @@ Get PosgreSQL server version.
 Function returns PostgreSQL server version as integer.  
   
 ---
+<a name="getProtocolVersion"></a>
 ``` nimrod
 proc getProtocolVersion*(conn: apgConnection): int =
 ```
@@ -359,6 +378,7 @@ Get PostgreSQL protocol version.
 Function returns PostgreSQL protocol version as integer.  
   
 ---
+<a name="escapeString"></a>
 ``` nimrod
 proc escapeString*(conn: apgConnection, str: string): string =
 ```
@@ -380,6 +400,7 @@ await exec(conn, "SELECT * FROM people WHERE name='" & escapeString(conn, name) 
 Function returns escaped string which can be used in SQL command.  
   
 ---  
+<a name="escapeBytea"></a>
 ``` nimrod
 proc escapeBytea*(conn: apgConnection, buf: pointer, size: int): string =
 ```  
@@ -407,7 +428,7 @@ var res = await exec(conn, query)
 Function returns string representation of PostgreSQL's BYTEA type.  
   
 ---  
-[](unescapeBytea)
+<a name="unescapeBytea"></a>
 ``` nimrod
 proc unescapeBytea*(str: string): seq[char] =
 ```  
