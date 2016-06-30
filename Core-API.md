@@ -280,9 +280,8 @@ Get number of rows affected by SQL query.
   
 Function returns number of rows affected by SQL query.  
   
----
-
-### Asynchronous notify functions
+### Asynchronous notify functions  
+  
 <a name="listenNotify"></a>
 ``` nimrod
 proc listenNotify*(conn: apgConnection|apgPool, channel: string): Future[void] =
