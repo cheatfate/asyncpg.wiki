@@ -155,6 +155,19 @@ Executes SQL statement on connection or pool. Many SQL statements supported.
   
 Function returns `Future[apgResult]` which will be available, when execution of SQL query will be completed.  
   
+---  
+<a name="copyTo"></a>
+``` nimrod
+proc copyTo*(conn: apgConnection, buffer: pointer, nbytes: int32): Future[apgResult] =
+```  
+  
+---
+<a name="copyFromInto"></a>
+``` nimrod
+proc copyFromInto*(conn: apgConnection, buffer: pointer, nbytes: int): Future[int] =
+```
+  
+  
 ### Result functions  
   
 <a name="closeResult"></a>
