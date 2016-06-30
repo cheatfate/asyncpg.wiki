@@ -20,6 +20,7 @@
   * [getAllRows()](#getAllRows)
   * [rows()](#rows)
   * [getAffectedRows()](#getAffectedRows)
+  * [close()](#closeResult)
 5. Asynchronous notify functions.
   * [listenNotify()](#listenNotify)
   * [unlistenNotify()](#unlistenNotify)
