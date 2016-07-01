@@ -109,3 +109,29 @@ var conn = waitFor connect(connStr)
 waitFor conn.multipleStatements()
 conn.close()
 ```  
+  
+Array operations  
+  
+``` nimrod
+import asyncdispatch, asyncpg, strutils
+
+proc arraySupport(conn: apgConnection) {.async.} =
+  # Array of strings
+  var arr = ["January", "February", "March", "April"]
+  # Execute SQL statements and concatenate two arrays.
+  var r = await conn.exec("SELECT $1 || $2",
+                          arr, ["May", "June", "July", "August"])
+  
+  # Echo string representation of result
+  var value = getValue(r[0])
+  echo(value)
+
+  # Close results
+  close(r)
+
+var connStr = "host=localhost port=5432 dbname=travis_ci_test user=postgres"
+var conn = waitFor connect(connStr)
+
+waitFor conn.arraySupport()
+conn.close()
+```
